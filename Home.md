@@ -1,0 +1,40 @@
+# WP i18n
+
+## Overview
+The purpose of this package is to provide a concrete, implementation of a translator, which uses the functionality of WordPress and wraps it with a standards-compliant OOP interface. This package does not aim to provide some alternative means of translation; instead, it aims to make translation more useful and usable.
+
+## Standards
+The base standard used in this package is of [`dhii/i18n-interface`], and classes in this package implement interfaces of the standard package. The fact that the classes in this package comply with [`dhii/i18n-interface`] means that they can be used anywhere, where the interfaces are required; see further below for explanation on de-coupling.
+
+This package also complies with [`dhii/dhii`], which includes and supersedes [PSR-1], [PSR-2], [PSR Naming Conventions] where applicable, those described at [keepachangelog.com], and [SemVer]. This means that it is readable, familiar, structured, clear, reliable.
+
+## Benefits
+WordPress provides a set of functions that can be used for i18n, and for many this seems like enough. This package brings certain benefits on top of the WordPress functionality.
+
+1. Standards-compliant. See "Standards" above.
+2. Avoid anti-patterns and code duplication. Centralize the text domain and other settings
+3. De-couple your code from WordPress and [`gettext`].
+4. Use dependency injection, and other OOP patterns. Make your code [SOLID].
+
+### In More Depth
+One of the greatest advantages of programming in general, and OOP in particular, is the ability to re-use functionality. To be able to do that, functionality must be broken down into units. The smaller the units - the more granular the re-usability. The more they are de-coupled - the more possible the re-usability. This is Separation of Concerns, **SoC**, and is the **S** in **SOLID**.
+
+Now, let's imagine that you are developing a module that does something very specific, as it should, and unrelated to WordPress: an OOP wrapper for an API. Making requests, processing of responses, and formatting them in a standard fashion - these are the things that have nothing to do with WordPress; and yet, there's nothing that should stop a developer from using it within WordPress. Nothing should stop the developer from taking those classes, and using them in their plugin to consume an API.
+
+Now, let's also imagine a super-realistic scenario: you need to throw an exception of a specific type. Whether it is the generic `Exception`, a more specific `OutOfRangeException`, or your custom exception interface (preferable, anyway), it needs a message which would explain what went wrong, and this message must be useful. It has been established that text must be understandable in order to be useful, and this makes i18n a requirement. But how do you internationalize, if your module couldn't give two ships about where and how it is being used? How can it know whether it's in a plugin, and which plugin, or a theme, or if it's even in WordPress? If the module is helpful for consuming an API, it is just as helpful in Magento or Joomla as it is in WordPress. And ideally, your modules should always be that way. Great effort is being made by some members of the PHP community, including [PHP-FIG] members, to make this possible - such as [Puli]. But internationalization is not available to you in your module, because it would couple your module to WordPress, and to gettext.
+Solution? Depend on a standard via an interface, and dependency-inject a standard-compliant instance in your class; then use that instance to translate.
+
+This would allow you to **build platform-independent modules, write tests with ease and run them with confidence - something impossible with WordPress traditionally**.
+
+
+[`dhii/i18n-interface`]:          https://github.com/Dhii/i18n-interface
+[`dhii/dhii`]:                    https://github.com/Dhii/dhii
+[PSR-1]:                          http://www.php-fig.org/psr/psr-1/
+[PSR-2]:                          http://www.php-fig.org/psr/psr-2/
+[SemVer]:                         http://semver.org/
+[PSR Naming Conventions]:         http://www.php-fig.org/bylaws/psr-naming-conventions/
+[keepachangelog.com]:             http://keepachangelog.com/
+[`gettext`]:                      https://www.gnu.org/software/gettext/
+[SOLID]:                          https://en.wikipedia.org/wiki/SOLID_(object-oriented_design)
+[Puli]:                           http://docs.puli.io/en/latest/
+[PHP-FIG]:                        http://www.php-fig.org/
