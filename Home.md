@@ -30,7 +30,7 @@ This would allow you to **build platform-independent modules, write tests with e
 In your code that needs to translate, consume the appropriate interface, e.g. [`FormatTranslatorInterface`].
 
 ### Concrete Implementation
-Call `FormatTranslatorInterface#translate()` directly on your concrete instance.
+Call [`FormatTranslatorInterface#translate()`] directly on the concrete class.
 
 ```php
 $translator = new \Dhii\Wp\I18n\FormatTranslator(MY_TEXT_DOMAIN);
@@ -68,17 +68,87 @@ abstract class AbstractMyClass
 }
 ```
 
+### De-coupled from interface
+This de-couples your abstract code from a specific implementation. You could go further and de-couple the abstract code from the implementation as well:
 
-[`dhii/wp-i18n`]:                 https://github.com/Dhii/wp-i18n
-[`dhii/i18n-interface`]:          https://github.com/Dhii/i18n-interface
-[`dhii/dhii`]:                    https://github.com/Dhii/dhii
-[PSR-1]:                          http://www.php-fig.org/psr/psr-1/
-[PSR-2]:                          http://www.php-fig.org/psr/psr-2/
-[SemVer]:                         http://semver.org/
-[PSR Naming Conventions]:         http://www.php-fig.org/bylaws/psr-naming-conventions/
-[keepachangelog.com]:             http://keepachangelog.com/
-[`gettext`]:                      https://www.gnu.org/software/gettext/
-[SOLID]:                          https://en.wikipedia.org/wiki/SOLID_(object-oriented_design)
-[Puli]:                           http://docs.puli.io/en/latest/
-[PHP-FIG]:                        http://www.php-fig.org/
-[`FormatTranslatorInterface`]:    https://github.com/Dhii/i18n-interface/blob/master/src/FormatTranslatorInterface.php
+```php
+abstract class AbstractMyClass
+{
+    // ...
+
+    /**
+     * Translates a string, and replaces placeholders.
+     *
+     * @since [*next-version*]
+     * @see sprintf()
+     *
+     * @param string $string  The format string to translate.
+     * @param array  $args    Placeholder values to replace in the string.
+     * @param mixed  $context The context for translation.
+     *
+     * @return string The translated string.
+     */
+    protected function __($string, $args = array(), $context = null)
+
+    /**
+     * @return string
+     */
+    public function getGreeting()
+    {
+        $string = 'Hello, $1$s!';
+        $name = 'Correct Use Of OO Patterns';
+        $translatedString = $this->__($string, [$name]);
+
+        return $translatedString;
+    }
+}
+
+class MyClass extends AbstractMyClass
+{
+    /**
+     * Translates a string, and replaces placeholders.
+     *
+     * @since [*next-version*]
+     * @see sprintf()
+     * @see _translate()
+     *
+     * @param string $string  The format string to translate.
+     * @param array  $args    Placeholder values to replace in the string.
+     * @param mixed  $context The context for translation.
+     *
+     * @return string The translated string.
+     */
+    function __($string, $args = array(), $context = null)
+    {
+        return $this->_getTranslator()->translate($string, $args, $context);
+    }
+
+    /**
+     * Retrieves the translator associated with this instance.
+     *
+     * @since [*next-version*]
+     *
+     * @return FormatTranslatorInterface The translator.
+     */
+    protected function _getTranslator()
+    {
+        return $this->translator;
+    }
+}
+```
+
+
+[`dhii/wp-i18n`]:                               https://github.com/Dhii/wp-i18n
+[`dhii/i18n-interface`]:                        https://github.com/Dhii/i18n-interface
+[`dhii/dhii`]:                                  https://github.com/Dhii/dhii
+[PSR-1]:                                        http://www.php-fig.org/psr/psr-1/
+[PSR-2]:                                        http://www.php-fig.org/psr/psr-2/
+[SemVer]:                                       http://semver.org/
+[PSR Naming Conventions]:                       http://www.php-fig.org/bylaws/psr-naming-conventions/
+[keepachangelog.com]:                           http://keepachangelog.com/
+[`gettext`]:                                    https://www.gnu.org/software/gettext/
+[SOLID]:                                        https://en.wikipedia.org/wiki/SOLID_(object-oriented_design)
+[Puli]:                                         http://docs.puli.io/en/latest/
+[PHP-FIG]:                                      http://www.php-fig.org/
+[`FormatTranslatorInterface`]:                  https://github.com/Dhii/i18n-interface/blob/master/src/FormatTranslatorInterface.php
+[`FormatTranslatorInterface#translate()`]:      https://github.com/Dhii/i18n-interface/blob/master/src/FormatTranslatorInterface.php#L30
