@@ -137,9 +137,60 @@ class MyClass extends AbstractMyClass
 }
 ```
 
+Of course, it can get very tedious. At the very least, a large part of your classes will need internationalization, and declaring a getter/setter for translation, along with implementing a `__()` method, can get very tedious, not to mention that it increases code duplication. Specifically to remedy this situation, you can use the traits in [`dhii/i18n-helper-base`].
+
+```php
+abstract class AbstractMyClass
+{
+    // ...
+
+    /**
+     * Translates a string, and replaces placeholders.
+     *
+     * @since [*next-version*]
+     * @see sprintf()
+     *
+     * @param string $string  The format string to translate.
+     * @param array  $args    Placeholder values to replace in the string.
+     * @param mixed  $context The context for translation.
+     *
+     * @return string The translated string.
+     */
+    abstract protected function __($string, $args = array(), $context = null)
+
+    /**
+     * @return string
+     */
+    public function getGreeting()
+    {
+        $string = 'Hello, $1$s!';
+        $name = 'Correct Use Of OO Patterns';
+        $translatedString = $this->__($string, [$name]);
+
+        return $translatedString;
+    }
+}
+
+class MyClass extends AbstractMyClass
+{
+
+    // ...
+
+    use \Dhii\I18n\StringTranslatingTrait;
+    use \Dhii\I18n\StringTranslatorConsumingTrait;
+
+    public function __construct(\Dhii\I18n\FormatTranslatorInterface $translator)
+    {
+        // ...
+        // Saving the translator instance for later use, to be returned by `_getTranslator()`
+    }
+}
+```
+
 
 [`dhii/wp-i18n`]:                               https://github.com/Dhii/wp-i18n
 [`dhii/i18n-interface`]:                        https://github.com/Dhii/i18n-interface
+[`dhii/i18n-helper-base`]:                      https://github.com/Dhii/i18n-helper-base
 [`dhii/dhii`]:                                  https://github.com/Dhii/dhii
 [PSR-1]:                                        http://www.php-fig.org/psr/psr-1/
 [PSR-2]:                                        http://www.php-fig.org/psr/psr-2/
