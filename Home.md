@@ -29,13 +29,17 @@ This would allow you to **build platform-independent modules, write tests with e
 ## Usage
 In your code that needs to translate, consume the appropriate interface, e.g. [`FormatTranslatorInterface`].
 
+### Concrete Implementation
+Call `FormatTranslatorInterface#translate()` directly on your concrete instance.
+
 ```php
-/* @var $translator FormatTranslatorInterface */
+$translator = new \Dhii\Wp\I18n\FormatTranslator(MY_TEXT_DOMAIN);
 $string = 'Hello, $1$s!';
 $name = 'Use Of Standards';
 $translatedString = $translator->translate($string, [$name]);
 ```
 
+### Decoupled From Instance
 Depending on how you acquire the `$translator` instance, this can couple your code to [`dhii/wp-i18n`]. Here's how you can use real OOP to solve that problem:
 
 ```php
@@ -45,7 +49,7 @@ abstract class AbstractMyClass
 
     /**
      * ...
-     * @return FormatTranslatorInterface
+     * @return \Dhii\I18n\FormatTranslatorInterface
      */
     abstract protected function _getTranslator();
 
