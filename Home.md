@@ -88,7 +88,7 @@ abstract class AbstractMyClass
      *
      * @return string The translated string.
      */
-    protected function __($string, $args = array(), $context = null)
+    abstract protected function __($string, $args = array(), $context = null)
 
     /**
      * @return string
