@@ -26,7 +26,46 @@ Solution? Depend on a standard via an interface, and dependency-inject a standar
 
 This would allow you to **build platform-independent modules, write tests with ease and run them with confidence - something impossible with WordPress traditionally**.
 
+## Usage
+In your code that needs to translate, consume the appropriate interface, e.g. [`FormatTranslatorInterface`].
 
+```php
+/* @var $translator FormatTranslatorInterface */
+$string = 'Hello, $1$s!';
+$name = 'Use Of Standards';
+$translatedString = $translator->translate($string, [$name]);
+```
+
+Depending on how you acquire the `$translator` instance, this can couple your code to [`dhii/wp-i18n`]. Here's how you can use real OOP to solve that problem:
+
+```php
+abstract class AbstractMyClass
+{
+    // ...
+
+    /**
+     * ...
+     * @return FormatTranslatorInterface
+     */
+    abstract protected function _getTranslator();
+
+    /**
+     * @return string
+     */
+    public function getGreeting()
+    {
+        $translator = $this->_getTranslator();
+        $string = 'Hello, $1$s!';
+        $name = 'Correct Use Of OO Patterns';
+        $translatedString = $translator->translate($string, [$name]);
+
+        return $translatedString;
+    }
+}
+```
+
+
+[`dhii/wp-i18n`]:                 https://github.com/Dhii/wp-i18n
 [`dhii/i18n-interface`]:          https://github.com/Dhii/i18n-interface
 [`dhii/dhii`]:                    https://github.com/Dhii/dhii
 [PSR-1]:                          http://www.php-fig.org/psr/psr-1/
@@ -38,3 +77,4 @@ This would allow you to **build platform-independent modules, write tests with e
 [SOLID]:                          https://en.wikipedia.org/wiki/SOLID_(object-oriented_design)
 [Puli]:                           http://docs.puli.io/en/latest/
 [PHP-FIG]:                        http://www.php-fig.org/
+[`FormatTranslatorInterface`]:    https://github.com/Dhii/i18n-interface/blob/master/src/FormatTranslatorInterface.php
