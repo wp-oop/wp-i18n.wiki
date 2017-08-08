@@ -1,7 +1,7 @@
 # WP i18n
 
 ## Overview
-The purpose of this package is to provide a concrete, implementation of a translator, which uses the functionality of WordPress and wraps it with a standards-compliant OOP interface. This package does not aim to provide some alternative means of translation; instead, it aims to make translation more useful and usable.
+The purpose of this package is to provide a concrete implementation of a translator, which uses the functionality of WordPress and wraps it with a standards-compliant OOP interface. This package does not aim to provide some alternative means of translation; instead, it aims to make translation more useful and usable.
 
 ## Standards
 The base standard used in this package is of [`dhii/i18n-interface`], and classes in this package implement interfaces of the standard package. The fact that the classes in this package comply with [`dhii/i18n-interface`] means that they can be used anywhere, where the interfaces are required; see further below for explanation on de-coupling.
