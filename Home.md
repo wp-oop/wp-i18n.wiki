@@ -34,7 +34,7 @@ Call [`FormatTranslatorInterface#translate()`] directly on the concrete class.
 
 ```php
 $translator = new \Dhii\Wp\I18n\FormatTranslator(MY_TEXT_DOMAIN);
-$string = 'Hello, $1$s!';
+$string = 'Hello, %1$s!';
 $name = 'Use Of Standards';
 $translatedString = $translator->translate($string, [$name]);
 ```
@@ -59,7 +59,7 @@ abstract class AbstractMyClass
     public function getGreeting()
     {
         $translator = $this->_getTranslator();
-        $string = 'Hello, $1$s!';
+        $string = 'Hello, %1$s!';
         $name = 'Correct Use Of OO Patterns';
         $translatedString = $translator->translate($string, [$name]);
 
@@ -95,7 +95,7 @@ abstract class AbstractMyClass
      */
     public function getGreeting()
     {
-        $string = 'Hello, $1$s!';
+        $string = 'Hello, %1$s!';
         $name = 'Correct Use Of OO Patterns';
         $translatedString = $this->__($string, [$name]);
 
@@ -163,7 +163,7 @@ abstract class AbstractMyClass
      */
     public function getGreeting()
     {
-        $string = 'Hello, $1$s!';
+        $string = 'Hello, %1$s!';
         $name = 'Correct Use Of OO Patterns';
         $translatedString = $this->__($string, [$name]);
 
