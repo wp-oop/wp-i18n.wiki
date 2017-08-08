@@ -192,7 +192,7 @@ By far, the most common real life example where this kind of abstraction is real
 For example, [`AbstractRecursiveIteratorLocator`] [uses][1] the kind of abstraction described above to internationalize the message of the exception which occurs if the module config is not iterable. It does not care how the message is internationalized, with which mechanism, and in which environment; it only makes a contract that there is a [`__()`][2] method which promises to return a string with parameters interpolated.  
 The [`RecursiveIteratorLocator`] [uses][3] the [`StringTranslatorConsumingTrait`] [`->`][10] [`StringTranslatingTrait`], which [implements the `__()` method][4], interpolating parameters, and delegating the translation itself to a [`_translate()`][5] method. The [`StringTranslatorConsumingTrait`] delegates translation to a translator returned by [`_getTranslator()`][7]  .
 [`RecursiveIteratorLocator`] also [uses][6] the [`StringTranslatorAwareTrait`], which implements the translator setter and getter, [`_getTranslator()`][8].  
-Finally, [`RecursiveIteratorLocator`] in its constructor [accepts][9] a [`StringTranslatorInterface`], of which [`FormatTranslatorInterface`] is a supertype.
+Finally, [`RecursiveIteratorLocator`] in its constructor [accepts][9] a [`StringTranslatorInterface`], of which [`FormatTranslatorInterface`] is a subtype.
 
 Thus, we have a class, which accepts a translator, and its inherited methods use this translator without knowing about that. The abstract implementation knows nothing about the translator; and the concrete implementation knows nothing about the translation method; yet the class is able to perform translation due to being injected with a dependency, thus achieving IoC. QED.
 
