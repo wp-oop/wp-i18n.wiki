@@ -186,6 +186,15 @@ class MyClass extends AbstractMyClass
     }
 }
 ```
+### Examples
+By far, the most common real life example where this kind of abstraction is really necessary is when internationalizing exception messages in the abstract layer.
+
+For example, [`AbstractRecursiveIteratorLocator`] [uses][1] the kind of abstraction described above to internationalize the message of the exception which occurs if the module config is not iterable. It does not care how the message is internationalized, with which mechanism, and in which environment; it only makes a contract that there is a [`__()`][2] method which promises to return a string with parameters interpolated.  
+The [`RecursiveIteratorLocator`] [uses][3] the [`StringTranslatorConsumingTrait`] [`->`][7] [`StringTranslatingTrait`], which [implements the `__() method`][4], interpolating parameters, and delegating the translation itself to a [`_translate()`][5] method. The [`StringTranslatorConsuming`] trait delegates translation to a translator returned by [`_getTranslator()`][7]  .
+[`RecursiveIteratorLocator`] also [uses][6] the [`StringTranslatorAwareTrait`], which implements the translator setter and getter, [`_getTranslator()`][8].  
+Finally, [`RecursiveIteratorLocator`] in its constructor [accepts][9] a [`StringTranslatorInterface`], of which [`FormatTranslatorInterface`] is a supertype.
+
+Thus, we have a class, which accepts a translator, and its inherited methods use this translator without knowing about that. The abstract implementation knows nothing about the translator; and the concrete implementation knows nothing about the translation method; yet the class is able to perform translation due to being injected with a dependency, thus achieving IoC. QED.
 
 
 [`dhii/wp-i18n`]:                               https://github.com/Dhii/wp-i18n
@@ -203,3 +212,19 @@ class MyClass extends AbstractMyClass
 [PHP-FIG]:                                      http://www.php-fig.org/
 [`FormatTranslatorInterface`]:                  https://github.com/Dhii/i18n-interface/blob/master/src/FormatTranslatorInterface.php
 [`FormatTranslatorInterface#translate()`]:      https://github.com/Dhii/i18n-interface/blob/master/src/FormatTranslatorInterface.php#L30
+[`AbstractRecursiveIteratorLocator`]:           https://github.com/RebelCode/module-locator/blob/task/iterator-locator_%232/src/AbstractRecursiveIteratorLocator.php
+[`RecursiveIteratorLocator`]:                   https://github.com/RebelCode/module-locator/blob/task/iterator-locator_%232/src/RecursiveIteratorLocator.php
+[`StringTranslatingTrait`]:                     https://github.com/Dhii/i18n-helper-base/blob/develop/src/StringTranslatingTrait.php
+[`StringTranslatorConsumingTrait`]:             https://github.com/Dhii/i18n-helper-base/blob/develop/src/StringTranslatorConsumingTrait.php
+[`StringTranslatorAwareTrait`]:                 https://github.com/Dhii/i18n-helper-base/blob/develop/src/StringTranslatorAwareTrait.php
+[`StringTranslatorInterface`]:                  https://github.com/Dhii/i18n-interface/blob/master/src/StringTranslatorInterface.php
+
+[1]:                                            https://github.com/RebelCode/module-locator/blob/task/iterator-locator_%232/src/AbstractRecursiveIteratorLocator.php#L31
+[2]:                                            https://github.com/RebelCode/module-locator/blob/task/iterator-locator_%232/src/AbstractRecursiveIteratorLocator.php#L81
+[3]:                                            https://github.com/RebelCode/module-locator/blob/task/iterator-locator_%232/src/RecursiveIteratorLocator.php#L32
+[4]:                                            https://github.com/Dhii/i18n-helper-base/blob/develop/src/StringTranslatingTrait.php#L25
+[5]:                                            https://github.com/Dhii/i18n-helper-base/blob/develop/src/StringTranslatingTrait.php#L43
+[6]:                                            https://github.com/RebelCode/module-locator/blob/task/iterator-locator_%232/src/RecursiveIteratorLocator.php#L27
+[7]:                                            https://github.com/Dhii/i18n-helper-base/blob/develop/src/StringTranslatorConsumingTrait.php#L40
+[8]:                                            https://github.com/Dhii/i18n-helper-base/blob/develop/src/StringTranslatorAwareTrait.php#L44
+[9]:                                            https://github.com/RebelCode/module-locator/blob/task/iterator-locator_%232/src/RecursiveIteratorLocator.php#L55
