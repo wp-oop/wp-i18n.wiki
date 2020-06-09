@@ -6,8 +6,6 @@ The purpose of this package is to provide a concrete implementation of a transla
 ## Standards
 The base standard used in this package is of [`dhii/i18n-interface`], and classes in this package implement interfaces of the standard package. The fact that the classes in this package comply with [`dhii/i18n-interface`] means that they can be used anywhere, where the interfaces are required; see further below for explanation on de-coupling.
 
-This package also complies with [`dhii/dhii`], which includes and supersedes [PSR-1], [PSR-2], [PSR Naming Conventions] where applicable, those described at [keepachangelog.com], and [SemVer]. This means that it is readable, familiar, structured, clear, reliable.
-
 ## Benefits
 WordPress provides a set of functions that can be used for i18n, and for many this seems like enough. This package brings certain benefits on top of the WordPress functionality.
 
@@ -27,7 +25,7 @@ Solution? Depend on a standard via an interface, and dependency-inject a standar
 This would allow you to **build platform-independent modules, write tests with ease and run them with confidence - something impossible with WordPress traditionally**.
 
 ## Usage
-In your code that needs to translate, consume the appropriate interface, e.g. [`FormatTranslatorInterface`].
+In your code that needs to internationalize, consume the appropriate interface, e.g. [`FormatTranslatorInterface`].
 
 ### Concrete Implementation
 Call [`FormatTranslatorInterface#translate()`] directly on the concrete class.
