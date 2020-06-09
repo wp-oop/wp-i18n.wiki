@@ -67,7 +67,7 @@ abstract class AbstractMyClass
 ```
 
 ### De-coupled from interface
-This de-couples your abstract code from a specific implementation. You could go further and de-couple the abstract code from the interface as well:
+The above de-couples your abstract code from a specific implementation. You could go further and de-couple the abstract code from the interface as well:
 
 ```php
 abstract class AbstractMyClass
